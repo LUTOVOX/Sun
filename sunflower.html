@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌻 Manisha · 3D Sunflower Valentine</title>
+  <!-- Import Google Font for elegant touch -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: 'Quicksand', sans-serif;
+      background-color: #050510;
+      color: white;
+    }
+    #info {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(5px);
+      padding: 16px 28px;
+      border-radius: 40px;
+      border-left: 6px solid #ffd166;
+      pointer-events: none;
+      z-index: 100;
+      box-shadow: 0 0 30px rgba(255, 209, 102, 0.3);
+      color: #fff9e6;
+    }
+    #message {
+      position: absolute;
+      bottom: 30px;
+      right: 40px;
+      max-width: 320px;
+      background: rgba(120, 50, 30, 0.65);
+      backdrop-filter: blur(8px);
+      padding: 28px 32px;
+      border-radius: 24px;
+      border: 2px solid #ffb347;
+      box-shadow: 0 10px 40px rgba(255, 200, 0, 0.4);
+      text-align: right;
+      z-index: 200;
+      transform: rotate(1deg);
+      animation: float 4s ease-in-out infinite;
+    }
+    #message h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+      color: #ffe083;
+      text-shadow: 0 0 15px #ff9e00;
+      font-weight: 700;
+    }
+    #message p {
+      font-size: 1.3rem;
+      margin: 10px 0 0;
+      color: #fff4d0;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+    
+    }
+    @keyframes float {
+      0% { transform: translateY(0px) rotate(1deg); }
+      50% { transform: translateY(-8px) rotate(1deg); }
+      100% { transform: translateY(0px) rotate(1deg); }
+    }
+    @keyframes pulse {
+      0% { opacity: 0.9; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+      100% { opacity: 0.9; transform: scale(1); }
+    }
+    /* small responsive */
+    @media (max-width: 700px) {
+      #message { right: 20px; left: 20px; max-width: none; text-align: center; }
+      #info { left: 20px; right: 20px; font-size: 0.9rem; text-align: center; }
+      #heart-tag { right: 20px; bottom: 160px; }
+    }
+    /* hide three js label by overlay */
+    canvas { display: block; }
+  </style>
+</head>
+<body>
+  <!-- elegant message for Manisha -->
+  <div id="message">
+  <h1>🌻 My Sunflower</h1>
+  <p>You are the golden petal in my story.<br>Happy Valentine's Day. ✨</p>
+  <p style="margin-top: 20px; font-size: 1.1rem; color: #ffd700; text-align: right;">your love, Lutom 💫</p>
+</div>
+  
+  <div id="heart-tag">
+    💖 For Manisha
+  </div>
+
+  <!-- Three.js libraries -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.128.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.128.0/examples/jsm/",
+        "three/orbitcontrols": "https://unpkg.com/three@0.128.0/examples/jsm/controls/OrbitControls.js"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // --- setup scene with romantic cosmic feel ---
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0a0a1a); // deep midnight blue
+    
+    // subtle gradient via fog
+    scene.fog = new THREE.FogExp2(0x0a0a1a, 0.025);
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.set(5, 3, 15);
+    camera.lookAt(2, 1, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ReinhardToneMapping;
+    renderer.toneMappingExposure = 1.2;
+    document.body.appendChild(renderer.domElement);
+
+    // --- Controls with gentle auto-rotate ---
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 1.0;
+    controls.enableZoom = true;
+    controls.enablePan = false;
+    controls.enableRotate = true;
+    controls.rotateSpeed = 0.8;
+    controls.target.set(2, 1.5, 0);
+    controls.maxPolarAngle = Math.PI / 2.2;
+    controls.minDistance = 8;
+    controls.maxDistance = 25;
+
+    // --- Lighting to make sunflower glow and cast romantic shadows---
+    // Ambient base
+    const ambientLight = new THREE.AmbientLight(0x404060);
+    scene.add(ambientLight);
+
+    // main warm sunlight
+    const sunLight = new THREE.DirectionalLight(0xffeedd, 1.2);
+    sunLight.position.set(5, 8, 7);
+    sunLight.castShadow = true;
+    sunLight.receiveShadow = true;
+    sunLight.shadow.mapSize.width = 1024;
+    sunLight.shadow.mapSize.height = 1024;
+    sunLight.shadow.camera.near = 0.5;
+    sunLight.shadow.camera.far = 30;
+    sunLight.shadow.camera.left = -10;
+    sunLight.shadow.camera.right = 10;
+    sunLight.shadow.camera.top = 10;
+    sunLight.shadow.camera.bottom = -10;
+    scene.add(sunLight);
+
+    // fill with pinkish backlight
+    const backLight = new THREE.PointLight(0xffaacc, 0.6);
+    backLight.position.set(-3, 0, -10);
+    scene.add(backLight);
+
+    // accent lights for petals
+    const petalLight1 = new THREE.PointLight(0xffaa33, 0.9);
+    petalLight1.position.set(3, 2, 5);
+    scene.add(petalLight1);
+    
+    const petalLight2 = new THREE.PointLight(0xffdd77, 0.5);
+    petalLight2.position.set(-2, 3, 6);
+    scene.add(petalLight2);
+
+    // soft golden ambiance from below
+    const groundLight = new THREE.PointLight(0xcc8844, 0.4);
+    groundLight.position.set(2, -1, 3);
+    scene.add(groundLight);
+
+    // --- create magical 3D Sunflower ---
+    const flowerGroup = new THREE.Group();
+    flowerGroup.position.set(2, 0.8, 0);
+
+    // ----- STEM : organic curve using cylinder with bend (via rotation) -----
+    const stemMaterial = new THREE.MeshStandardMaterial({
+        color: 0x6b8e23,
+        roughness: 0.7,
+        emissive: 0x223300,
+        emissiveIntensity: 0.15,
+        side: THREE.DoubleSide
+    });
+
+    // main stem segment (bottom)
+    const stem1 = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 1.8, 8), stemMaterial);
+    stem1.position.y = 0.9;
+    stem1.rotation.z = 0.08;
+    stem1.rotation.x = 0.03;
+    stem1.castShadow = true;
+    stem1.receiveShadow = true;
+    flowerGroup.add(stem1);
+
+    // second stem segment (middle)
+    const stem2 = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.18, 1.4, 8), stemMaterial);
+    stem2.position.y = 1.9;
+    stem2.rotation.z = -0.1;
+    stem2.rotation.x = 0.05;
+    stem2.castShadow = true;
+    stem2.receiveShadow = true;
+    flowerGroup.add(stem2);
+
+    // third stem segment (top, bending towards light)
+    const stem3 = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.15, 1.2, 8), stemMaterial);
+    stem3.position.y = 2.7;
+    stem3.rotation.z = 0.15;
+    stem3.rotation.x = -0.08;
+    stem3.castShadow = true;
+    stem3.receiveShadow = true;
+    flowerGroup.add(stem3);
+
+    // ----- LEAVES: two heart-shaped leaves (simplified) -----
+    const leafMaterial = new THREE.MeshStandardMaterial({
+        color: 0x3cb371,
+        roughness: 0.6,
+        emissive: 0x1e3a1e,
+        emissiveIntensity: 0.2,
+        side: THREE.DoubleSide,
+        flatShading: false
+    });
+
+    // left leaf
+    const leafLeft = new THREE.Mesh(new THREE.SphereGeometry(0.4, 10, 10), leafMaterial);
+    leafLeft.scale.set(0.9, 0.25, 0.5);
+    leafLeft.position.set(-0.6, 1.7, 0.2);
+    leafLeft.rotation.z = -0.7;
+    leafLeft.rotation.x = 0.4;
+    leafLeft.rotation.y = 0.3;
+    leafLeft.castShadow = true;
+    leafLeft.receiveShadow = true;
+    flowerGroup.add(leafLeft);
+    
+    // right leaf
+    const leafRight = new THREE.Mesh(new THREE.SphereGeometry(0.42, 10, 10), leafMaterial);
+    leafRight.scale.set(0.9, 0.25, 0.55);
+    leafRight.position.set(0.7, 2.0, -0.1);
+    leafRight.rotation.z = 0.9;
+    leafRight.rotation.x = -0.2;
+    leafRight.rotation.y = -0.5;
+    leafRight.castShadow = true;
+    leafRight.receiveShadow = true;
+    flowerGroup.add(leafRight);
+    
+    // tiny decorative leaf near base
+    const leafSmall = new THREE.Mesh(new THREE.SphereGeometry(0.25, 6, 6), leafMaterial);
+    leafSmall.scale.set(0.7, 0.2, 0.35);
+    leafSmall.position.set(0.4, 0.8, 0.15);
+    leafSmall.rotation.z = 0.5;
+    leafSmall.rotation.x = 0.7;
+    leafSmall.castShadow = true;
+    flowerGroup.add(leafSmall);
+
+    // ----- FLOWER HEAD : disk + petals -----
+    // Central disk (detailed with tiny florets)
+    const diskGeo = new THREE.SphereGeometry(0.85, 32, 16);
+    const diskMat = new THREE.MeshStandardMaterial({
+        color: 0x8b4513,
+        roughness: 0.4,
+        emissive: 0x5a2e0e,
+        emissiveIntensity: 0.35,
+        bumpMap: null,
+        bumpScale: 0.2
+    });
+    const centerDisk = new THREE.Mesh(diskGeo, diskMat);
+    centerDisk.scale.set(1.2, 0.6, 1.1);
+    centerDisk.position.y = 3.4;
+    centerDisk.castShadow = true;
+    centerDisk.receiveShadow = true;
+    flowerGroup.add(centerDisk);
+
+    // add golden seeds / tiny spheres to mimic sunflower disk texture
+    const seedMaterial = new THREE.MeshStandardMaterial({
+        color: 0xc49a2b,
+        emissive: 0x553300,
+        emissiveIntensity: 0.4,
+        roughness: 0.3
+    });
+    for (let i = 0; i < 140; i++) {
+      const seed = new THREE.Mesh(new THREE.SphereGeometry(0.05 + Math.random()*0.04, 4), seedMaterial);
+      // place in a dome on front face of disk
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.random() * Math.PI * 0.5; // front hemisphere
+      const r = 0.75 + Math.random() * 0.25;
+      seed.position.set(
+        Math.sin(theta) * Math.sin(phi) * r * 0.9,
+        3.4 + Math.cos(phi) * 0.5,
+        Math.cos(theta) * Math.sin(phi) * r * 0.8
+      );
+      seed.rotation.set(Math.random(), Math.random(), Math.random());
+      seed.castShadow = true;
+      flowerGroup.add(seed);
+    }
+
+    // --- PETALS: 20 golden petals in 3D, each unique, radiating like sun rays ---
+    const petalMaterial = new THREE.MeshStandardMaterial({
+        color: 0xffc125,
+        emissive: 0xcc7700,
+        emissiveIntensity: 0.25,
+        roughness: 0.45,
+        metalness: 0.2,
+        side: THREE.DoubleSide // to see inner side when rotating
+    });
+
+    // we create petal as a stretched oval / teardrop shape using sphere scale
+    function createPetal() {
+        const shape = new THREE.Mesh(new THREE.SphereGeometry(0.4, 8, 6), petalMaterial.clone());
+        shape.scale.set(0.7, 0.15, 1.2); // long, flat, wide
+        return shape;
+    }
+
+    // arrange petals in two layers for volume
+    const petalCount = 20;
+    for (let i = 0; i < petalCount; i++) {
+      const angle = (i / petalCount) * Math.PI * 2;
+      
+      // outer layer: larger, more elongated
+      const petal = createPetal();
+      const layerOffset = 0.95;
+      petal.scale.set(0.8, 0.13, 1.5);
+      petal.position.x = Math.sin(angle) * 1.55;
+      petal.position.z = Math.cos(angle) * 1.55;
+      petal.position.y = 3.4 + 0.15; 
+      
+      // rotate to face outward and slightly up
+      petal.rotation.y = angle;
+      petal.rotation.x = -0.3;
+      petal.rotation.z = 0.2;
+      
+      // vary color slightly
+      petal.material.color.setHSL(0.12, 0.9, 0.55 + Math.random() * 0.1);
+      petal.castShadow = true;
+      petal.receiveShadow = false;
+      flowerGroup.add(petal);
+      
+      // inner layer smaller, more upright
+      if (i % 2 === 0) {
+        const innerPetal = createPetal();
+        innerPetal.scale.set(0.6, 0.12, 1.2);
+        innerPetal.position.x = Math.sin(angle) * 1.05;
+        innerPetal.position.z = Math.cos(angle) * 1.05;
+        innerPetal.position.y = 3.4 + 0.25;
+        innerPetal.rotation.y = angle;
+        innerPetal.rotation.x = -0.1;
+        innerPetal.rotation.z = 0.3;
+        innerPetal.material.color.setHSL(0.1, 0.85, 0.6);
+        innerPetal.castShadow = true;
+        flowerGroup.add(innerPetal);
+      }
+    }
+
+    // extra random small petals for fullness
+    for (let i = 0; i < 12; i++) {
+      const extra = createPetal();
+      const ang = Math.random() * Math.PI * 2;
+      extra.scale.set(0.5, 0.1, 1.0);
+      extra.position.x = Math.sin(ang) * 1.3;
+      extra.position.z = Math.cos(ang) * 1.3;
+      extra.position.y = 3.4 + 0.1 + Math.random()*0.2;
+      extra.rotation.y = ang;
+      extra.rotation.x = -0.2 + Math.random()*0.2;
+      extra.rotation.z = 0.1;
+      extra.material.color.setHSL(0.1, 0.9, 0.58);
+      flowerGroup.add(extra);
+    }
+
+    // --- HEART accent: a tiny glowing heart nestled in the center ---
+    const heartGroup = new THREE.Group();
+    heartGroup.position.y = 3.5;
+    heartGroup.position.z = 0.3;
+    heartGroup.position.x = 0.15;
+    
+    const heartMat = new THREE.MeshStandardMaterial({
+        color: 0xff4d4d,
+        emissive: 0xaa2222,
+        emissiveIntensity: 0.8,
+        roughness: 0.3
+    });
+    
+    // two spheres + cone to suggest heart
+    const heartBall1 = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 8), heartMat);
+    heartBall1.position.set(-0.15, 0.1, 0);
+    heartBall1.castShadow = true;
+    heartGroup.add(heartBall1);
+    
+    const heartBall2 = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 8), heartMat);
+    heartBall2.position.set(0.15, 0.1, 0);
+    heartBall2.castShadow = true;
+    heartGroup.add(heartBall2);
+    
+    const heartTip = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.2, 8), heartMat);
+    heartTip.rotation.x = Math.PI;
+    heartTip.position.y = -0.06;
+    heartTip.castShadow = true;
+    heartGroup.add(heartTip);
+    
+    flowerGroup.add(heartGroup);
+
+    // add the whole flower to scene
+    scene.add(flowerGroup);
+
+    // --- surrounding floating hearts & sparkles for valentine mood ---
+    const sparkleGroup = new THREE.Group();
+    for (let i = 0; i < 80; i++) {
+      let shape;
+      // mix tiny hearts and stars
+      if (i % 3 === 0) {
+        // tiny heart (simple sphere cone combo, but performance: use sphere)
+        shape = new THREE.Mesh(new THREE.SphereGeometry(0.04, 4), new THREE.MeshStandardMaterial({
+          color: 0xff8888,
+          emissive: 0x441111,
+          emissiveIntensity: 0.5
+        }));
+      } else {
+        // sparkle as octahedron
+        shape = new THREE.Mesh(new THREE.OctahedronGeometry(0.035), new THREE.MeshStandardMaterial({
+          color: 0xffddaa,
+          emissive: 0xcc8844,
+          emissiveIntensity: 0.4,
+          transparent: true,
+          opacity: 0.8
+        }));
+      }
+      shape.position.x = (Math.random() - 0.5) * 20;
+      shape.position.y = (Math.random() * 8) + 1;
+      shape.position.z = (Math.random() - 0.5) * 18 - 4;
+      shape.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+      shape.castShadow = false;
+      shape.receiveShadow = false;
+      sparkleGroup.add(shape);
+    }
+    scene.add(sparkleGroup);
+
+    // --- Ground / Garden bed ---
+    const groundGeometry = new THREE.CircleGeometry(35, 20);
+    const groundMaterial = new THREE.MeshStandardMaterial({
+        color: 0x2a5a2a,
+        roughness: 0.9,
+        metalness: 0.1,
+        emissive: 0x112211,
+        emissiveIntensity: 0.1,
+        side: THREE.DoubleSide
+    });
+    const ground = new THREE.Mesh(groundGeometry, groundMaterial);
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = -0.2;
+    ground.position.x = 2;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    // --- decorative little flowers / grass ---
+    const grassMat = new THREE.MeshStandardMaterial({ color: 0x3a6a3a, emissive: 0x1a3a1a, emissiveIntensity: 0.1 });
+    for (let i = 0; i < 30; i++) {
+      const blade = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.3, 4), grassMat);
+      blade.position.x = 1 + Math.random() * 6;
+      blade.position.z = -3 + Math.random() * 6;
+      blade.position.y = 0.1;
+      blade.rotation.x = Math.random() * 0.2;
+      blade.rotation.z = Math.random() * 0.2;
+      blade.castShadow = true;
+      blade.receiveShadow = true;
+      scene.add(blade);
+    }
+
+    // --- Stars background (distant particles) ---
+    const starsGeo = new THREE.BufferGeometry();
+    const starsCount = 1200;
+    const starPositions = new Float32Array(starsCount * 3);
+    for (let i = 0; i < starsCount * 3; i += 3) {
+      starPositions[i] = (Math.random() - 0.5) * 200;
+      starPositions[i+1] = (Math.random() - 0.5) * 200;
+      starPositions[i+2] = (Math.random() - 0.5) * 200 - 50; // far back
+    }
+    starsGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+    const starsMat = new THREE.PointsMaterial({
+      color: 0xffeedd,
+      size: 0.25,
+      transparent: true,
+      opacity: 0.9,
+      blending: THREE.AdditiveBlending
+    });
+    const stars = new THREE.Points(starsGeo, starsMat);
+    scene.add(stars);
+
+    // --- Animation loop ---
+    let time = 0;
+    function animate() {
+      requestAnimationFrame(animate);
+      
+      // gentle rotation of flower group? no, we want petals still, but controls autoRotate handles view
+      controls.update();
+
+      // subtle animation: hearts and sparkles float
+      sparkleGroup.children.forEach((child, index) => {
+        child.position.y += Math.sin(time + index) * 0.001;
+        child.rotation.x += 0.003;
+        child.rotation.y += 0.005;
+      });
+
+      // tiny heart in center pulses
+      heartGroup.scale.setScalar(1 + Math.sin(time * 5) * 0.03);
+      
+      // stars rotation
+      stars.rotation.y += 0.0001;
+      stars.rotation.x += 0.00005;
+
+      time += 0.02;
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    // --- resize handler ---
+    window.addEventListener('resize', onWindowResize, false);
+    function onWindowResize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+
+    console.log('Happy Valentine, Manisha! 🌻');
+  </script>
+</body>
+</html>
